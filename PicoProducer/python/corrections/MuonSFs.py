@@ -13,12 +13,13 @@
 #   https://github.com/cms-cat/nanoAOD-tools-modules/blob/master/test/example_muonSF.py
 import os, re
 from TauFW.common.tools.log import Logger
-from TauFW.PicoProducer import datadir
+from TauFW.PicoProducer import datadir, jsonpog_datadir
 from TauFW.PicoProducer.corrections.ScaleFactorTool import ScaleFactorHTT
 from correctionlib import CorrectionSet
 #pathPOG = os.path.join(datadir,"lepton/MuonPOG/") # ROOT files from MUO
 pathHTT = os.path.join(datadir,"lepton/HTT/Muon/") # ROOT files from HTT
-pathPOG = os.path.join(datadir,"jsonpog/POG/MUO/") # JSON files from central XPOG
+#pathPOG = os.path.join(datadir,"jsonpog/POG/MUO/") # JSON files from central XPOG
+pathPOG = os.path.join(jsonpog_datadir,"MUO/")
 pathMUO = os.path.join(datadir,"lepton/MuonPOG/") # JSON files from central XPOG
 
 LOG = Logger('MuonSF')
@@ -74,14 +75,14 @@ class MuonSFs:
       # https://twiki.cern.ch/twiki/bin/viewauth/CMS/MuonRun32022
       # https://twiki.cern.ch/twiki/bin/view/CMS/MuonRun3_2023
       if re.search(r"2022([C-D]|.*pre)",era): # 2022CD (preEE)
-        fname_id = pathPOG+"2022_Summer22/muon_Z.json.gz"
+        fname_id = pathPOG+"Run3-22CDSep23-Summer22-NanoAODv12/latest/muon_Z.json.gz"
       elif re.search(r"2022([E-G]|.*post)",era): # 2022EFG (postEE)
-        fname_id = pathPOG+"2022_Summer22EE/muon_Z.json.gz"
+        fname_id = pathPOG+"Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/muon_Z.json.gz"
       elif re.search(r"2023(C|.*pre)",era): # 2024C (preBPIX)
-        fname_id = pathPOG+"2023_Summer23/muon_Z.json.gz"
+        fname_id = pathPOG+"Run3-23CSep23-Summer23-NanoAODv12/latest/muon_Z.json.gz"
         #abseta = False
       elif re.search(r"2023(D|.*post)",era): # 2024D (postBPIX)
-        fname_id = pathPOG+"2023_Summer23BPix/muon_Z.json.gz"
+        fname_id = pathPOG+"Run3-23DSep23-Summer23BPix-NanoAODv12/latest/muon_Z.json.gz"
       elif '2024' in era:
         fname_id = pathMUO + "Run2024/muon_Z_2024.json.gz"
         #abseta = False

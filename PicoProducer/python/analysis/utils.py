@@ -391,10 +391,10 @@ def getlepvetoes(event, electrons, muons, taus, channel, era):
   # EXTRA ELECTRON VETO
   looseElectrons = [ ]
   for electron in Collection(event,'Electron'): 
-    if '2022' in era:
-      electronIso90=electron.mvaIso_Fall17V2_WP90
-      electronIso=electron.mvaIso_Fall17V2_WPL
-    elif '2023' in era or '2024' in era or '2025' in era:
+    #if '2022' in era:
+    #  electronIso90=electron.mvaIso_Fall17V2_WP90
+    #  electronIso=electron.mvaIso_Fall17V2_WPL
+    if '2022' in era or '2023' in era or '2024' in era or '2025' in era:
       electronIso90=electron.mvaIso_WP90
       electronIso=electron.mvaIso
     else:

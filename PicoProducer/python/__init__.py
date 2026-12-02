@@ -6,3 +6,4 @@ else: # expand symlink
   basedir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 assert os.path.exists(basedir), f"Could not parse PicoProducer's basedir={basedir}"
 datadir = os.path.join(basedir,'data')
+jsonpog_datadir = "/eos/project/i/iphctau/public/common/JSONPOG_Corrections/metadata_26052026"
